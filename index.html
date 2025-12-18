@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThS. Huỳnh Thị Thúy Loan - Giảng viên Khoa Công nghệ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-dark: #0d1b2a;
+            --accent: #00b4d8;
+            --accent-light: #90e0ef;
+            --gold: #ffd700;
+            --success: #2ecc71;
+            --text-dark: #1a1a2e;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-section: #f1f5f9;
+            --gradient-primary: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+            --gradient-accent: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 5px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(30, 58, 95, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 10px 5%;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .nav-logo i {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-primary);
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 100px 5% 60px;
+            overflow: hidden;
+        }
+
+        .hero-bg-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-icon {
+            position: absolute;
+            opacity: 0.08;
+            color: var(--accent);
+            animation: floatIcon 6s ease-in-out infinite;
+        }
+
+        .floating-icon:nth-child(1) { font-size: 80px; top: 15%; left: 5%; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { font-size: 60px; top: 60%; left: 10%; animation-delay: 1s; }
+        .floating-icon:nth-child(3) { font-size: 70px; top: 25%; right: 15%; animation-delay: 2s; }
+        .floating-icon:nth-child(4) { font-size: 50px; top: 70%; right: 8%; animation-delay: 3s; }
+        .floating-icon:nth-child(5) { font-size: 40px; top: 40%; left: 25%; animation-delay: 4s; }
+        .floating-icon:nth-child(6) { font-size: 55px; bottom: 20%; right: 25%; animation-delay: 5s; }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            color: var(--white);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 180, 216, 0.2);
+            border: 1px solid rgba(0, 180, 216, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: var(--accent-light);
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero-workplace {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mission-box {
+            background: rgba(255,255,255,0.1);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 15px 15px 0;
+            margin-bottom: 20px;
+        }
+
+        .mission-box h3 {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .mission-box p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        .core-value {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .core-value span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .core-value p {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 180, 216, 0.4);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        /* Hero Image */
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .profile-frame {
+            position: relative;
+            width: 380px;
+            height: 380px;
+        }
+
+        .profile-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            border-top-color: var(--accent);
+            border-right-color: var(--accent-light);
+            animation: spin 8s linear infinite;
+        }
+
+        .profile-ring:nth-child(2) {
+            width: 110%;
+            height: 110%;
+            top: -5%;
+            left: -5%;
+            border-top-color: var(--gold);
+            border-right-color: transparent;
+            animation-direction: reverse;
+            animation-duration: 12s;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-img {
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            top: 7.5%;
+            left: 7.5%;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid rgba(0, 180, 216, 0.5);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-icons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .p-icon {
+            position: absolute;
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        .p-icon i {
+            font-size: 1.4rem;
+            color: var(--white);
+        }
+
+        .p-icon:nth-child(1) { top: -10px; right: 20%; animation-delay: 0s; }
+        .p-icon:nth-child(2) { bottom: 10%; right: -10px; animation-delay: 1s; }
+        .p-icon:nth-child(3) { bottom: 20%; left: -10px; animation-delay: 2s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .about-card {
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-accent);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .info-item .info-text h4 {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .info-item .info-text p {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .info-item .info-text a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-content > p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent), var(--primary));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -34px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--accent);
+        }
+
+        .timeline-year {
+            display: inline-block;
+            background: var(--gradient-accent);
+            color: var(--white);
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-item h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Teaching Section */
+        .teaching {
+            background: var(--bg-section);
+        }
+
+        .teaching-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .teaching-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .teaching-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .teaching-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .teaching-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* Awards Section */
+        .awards {
+            background: var(--white);
+        }
+
+        .awards-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .award-card {
+            background: linear-gradient(135deg, var(--bg-light), var(--white));
+            border-radius: 20px;
+            padding: 25px;
+            border-left: 5px solid var(--gold);
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .award-card::before {
+            content: '\f091';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            font-size: 2rem;
+            color: var(--gold);
+            opacity: 0.2;
+        }
+
+        .award-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .award-year {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .award-card h3 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .award-card p {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .award-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 180, 216, 0.1);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Transfer Section */
+        .transfer {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        .transfer .section-header h2 {
+            color: var(--white);
+        }
+
+        .transfer .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .transfer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .transfer-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .transfer-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .transfer-card .icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .transfer-card .icon i {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .transfer-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .transfer-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .transfer-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .transfer-meta span {
+            background: rgba(0, 180, 216, 0.2);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--accent-light);
+        }
+
+        /* Research Projects */
+        .projects {
+            background: var(--bg-section);
+        }
+
+        .projects-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border-top: 4px solid var(--accent);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .project-years {
+            background: var(--bg-section);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .project-role {
+            background: var(--gradient-accent);
+            color: var(--white);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .project-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .project-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        /* Publications */
+        .publications {
+            background: var(--white);
+        }
+
+        .pub-list {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pub-item {
+            background: var(--bg-light);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .pub-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .pub-item h3 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .pub-authors {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .pub-journal {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .pub-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .pub-link:hover {
+            text-decoration: underline;
+        }
+
+        .view-all-btn {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--bg-section);
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item .icon {
+            width: 55px;
+            height: 55px;
+            background: var(--gradient-accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item .icon i {
+            font-size: 1.3rem;
+            color: var(--white);
+        }
+
+        .contact-item .text h4 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .contact-item .text p,
+        .contact-item .text a {
+            font-weight: 600;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--bg-section);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-accent);
+            color: var(--white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 180, 216, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 5%;
+        }
+
+        footer p {
+            color: rgba(255,255,255,0.6);
+        }
+
+        footer .highlight {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-image {
+                order: -1;
+                margin-bottom: 30px;
+            }
+
+            .profile-frame {
+                width: 300px;
+                height: 300px;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .mission-box, .core-value {
+                text-align: left;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .awards-grid,
+            .transfer-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-flask"></i>
+            <span>ThS. Huỳnh T. T. Loan</span>
+        </div>
+        <div class="mobile-menu" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Trang chủ</a></li>
+            <li><a href="#about">Giới thiệu</a></li>
+            <li><a href="#teaching">Giảng dạy</a></li>
+            <li><a href="#awards">Giải thưởng</a></li>
+            <li><a href="#projects">Nghiên cứu</a></li>
+            <li><a href="#publications">Công bố</a></li>
+            <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-elements">
+            <i class="fas fa-flask floating-icon"></i>
+            <i class="fas fa-atom floating-icon"></i>
+            <i class="fas fa-microscope floating-icon"></i>
+            <i class="fas fa-dna floating-icon"></i>
+            <i class="fas fa-vial floating-icon"></i>
+            <i class="fas fa-seedling floating-icon"></i>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    Giảng viên Khoa Công nghệ
+                </div>
+                <h1>ThS. Huỳnh Thị <span>Thúy Loan</span></h1>
+                <p class="hero-subtitle">Chuyên ngành: Công nghệ Thực phẩm</p>
+                <p class="hero-workplace">
+                    <i class="fas fa-university"></i>
+                    Trường Đại học Công Nghệ Đồng Nai
+                </p>
+
+                <div class="mission-box">
+                    <h3><i class="fas fa-bullseye"></i> Sứ mệnh</h3>
+                    <p>"Gắn kết tri thức – xây dựng tương lai phát triển bền vững và phục vụ cộng đồng"</p>
+                </div>
+
+                <div class="core-value">
+                    <span><i class="fas fa-gem"></i> Giá trị cốt lõi:</span>
+                    <p>Sai để học – Sửa để giỏi | "Thép muốn cứng phải rèn"</p>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">14+</span>
+                        <span class="stat-label">Năm kinh nghiệm</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">9</span>
+                        <span class="stat-label">Giải thưởng KHCN</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">20+</span>
+                        <span class="stat-label">Công bố khoa học</span>
+                    </div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="https://scholar.google.com.vn/citations?user=nw2sS0AAAAAJ&hl=vi" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-google"></i> Google Scholar
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <i class="fas fa-envelope"></i> Liên hệ
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="profile-frame">
+                    <div class="profile-ring"></div>
+                    <div class="profile-ring"></div>
+                    <div class="profile-img">
+                        <img src="https://ui-avatars.com/api/?name=Huynh+Thuy+Loan&background=00b4d8&color=fff&size=350&font-size=0.35&bold=true" alt="ThS. Huỳnh Thị Thúy Loan">
+                    </div>
+                    <div class="profile-icons">
+                        <div class="p-icon"><i class="fas fa-flask"></i></div>
+                        <div class="p-icon"><i class="fas fa-apple-whole"></i></div>
+                        <div class="p-icon"><i class="fas fa-award"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header fade-in">
+            <h2>Hồ Sơ Chuyên Môn</h2>
+            <p>Thông tin cá nhân và quá trình đào tạo, công tác</p>
+        </div>
+
+        <div class="about-grid fade-in">
+            <div class="about-card">
+                <div class="info-item">
+                    <i class="fas fa-user"></i>
+                    <div class="info-text">
+                        <h4>Họ và tên</h4>
+                        <p>Huỳnh Thị Thúy Loan</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-briefcase"></i>
+                    <div class="info-text">
+                        <h4>Chức danh</h4>
+                        <p>Giảng viên</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-flask"></i>
+                    <div class="info-text">
+                        <h4>Chuyên ngành</h4>
+                        <p>Công nghệ thực phẩm</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-university"></i>
+                    <div class="info-text">
+                        <h4>Đơn vị công tác</h4>
+                        <p>Khoa Công nghệ, ĐH Công Nghệ Đồng Nai</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-calendar"></i>
+                    <div class="info-text">
+                        <h4>Năm sinh</h4>
+                        <p>1989 – Đồng Nai</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fab fa-orcid"></i>
+                    <div class="info-text">
+                        <h4>ORCID</h4>
+                        <a href="https://orcid.org/0009-0002-4266-668X" target="_blank">0009-0002-4266-668X</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-content">
+                <h3><i class="fas fa-graduation-cap"></i> Quá trình đào tạo</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">2011</span>
+                        <h4>Kỹ sư ngành Công nghệ thực phẩm</h4>
+                        <p>Đại học Bách Khoa Thành Phố Hồ Chí Minh</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2016</span>
+                        <h4>Thạc sĩ ngành Công nghệ thực phẩm và đồ uống</h4>
+                        <p>Đại học Bách Khoa Thành Phố Hồ Chí Minh</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2025</span>
+                        <h4>Cử nhân ngôn ngữ Anh</h4>
+                        <p>Đại học Công nghệ Đồng Nai</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;"><i class="fas fa-briefcase"></i> Quá trình công tác</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">2011 - 2012</span>
+                        <h4>Trưởng nhóm Research and Development</h4>
+                        <p>Công ty ANCO</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2012 - Nay</span>
+                        <h4>Giảng viên Khoa Công Nghệ</h4>
+                        <p>Trường Đại học Công Nghệ Đồng Nai</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching Section -->
+    <section class="teaching" id="teaching">
+        <div class="section-header fade-in">
+            <h2>Môn Học Giảng Dạy</h2>
+            <p>Các học phần chuyên môn được phân công giảng dạy</p>
+        </div>
+
+        <div class="teaching-grid fade-in">
+            <div class="teaching-card">
+                <i class="fas fa-snowflake"></i>
+                <h3>Công nghệ lạnh</h3>
+            </div>
+            <div class="teaching-card">
+                <i class="fas fa-vials"></i>
+                <h3>Phân tích thực phẩm</h3>
+            </div>
+            <div class="teaching-card">
+                <i class="fas fa-eye"></i>
+                <h3>Đánh giá cảm quan</h3>
+            </div>
+            <div class="teaching-card">
+                <i class="fas fa-chart-bar"></i>
+                <h3>Xử lý số liệu</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section class="awards" id="awards">
+        <div class="section-header fade-in">
+            <h2>Khen Thưởng & Giải Thưởng KHCN</h2>
+            <p>Các thành tích nổi bật trong hoạt động nghiên cứu khoa học và sáng tạo kỹ thuật</p>
+        </div>
+
+        <div class="awards-grid fade-in">
+            <div class="award-card">
+                <span class="award-year">2025</span>
+                <h3>Hệ thống phát hiện nấm mốc gây bệnh trên phôi trồng nấm</h3>
+                <p>Hội thi sáng tạo kỹ thuật Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-medal"></i> Giải Nhì</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <h3>Ứng dụng chế phẩm enzyme Bromelain trong dứa để sản xuất bột yến</h3>
+                <p>Cuộc thi STKT tỉnh Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-star"></i> Giải Khuyến khích</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2024</span>
+                <h3>Cải tiến hệ thống nấu, làm nguội, chiết rót bán tự động cho doanh nghiệp vừa và nhỏ</h3>
+                <p>Chương trình phát huy sáng kiến, sáng tạo tỉnh Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-star"></i> Giải Khuyến khích</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <h3>Ứng dụng mô hình chưng cất rượu mộng dừa cao độ ủ trong thùng gỗ sồi</h3>
+                <p>Hội thi sáng tạo kỹ thuật Toàn quốc</p>
+                <span class="award-badge"><i class="fas fa-star"></i> Giải Khuyến khích</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2023</span>
+                <h3>Ứng dụng mô hình chưng cất rượu mộng dừa cao độ ủ trong thùng gỗ sồi</h3>
+                <p>Hội thi sáng kiến, sáng tạo tỉnh Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-medal"></i> Giải Ba</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2021</span>
+                <h3>Trích ly protein từ đậu gà</h3>
+                <p>Hội thi sáng kiến, sáng tạo tỉnh Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-star"></i> Giải Khuyến khích</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2021</span>
+                <h3>Nước bưởi cô đặc ứng dụng trên thiết bị cô đặc cải tiến kết hợp làm nguội</h3>
+                <p>Chương trình phát huy sáng kiến tỉnh Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-medal"></i> Giải Ba</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2021</span>
+                <h3>Nghiên cứu quy trình sản xuất cao trà gạo lứt</h3>
+                <p>Chương trình phát huy sáng kiến tỉnh Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-medal"></i> Giải Ba</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2019</span>
+                <h3>Sữa đặc từ hạt</h3>
+                <p>Hội thi sáng kiến, sáng tạo tỉnh Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-star"></i> Giải Khuyến khích</span>
+            </div>
+
+            <div class="award-card">
+                <span class="award-year">2018</span>
+                <h3>Mô hình sản xuất tinh bột nghệ</h3>
+                <p>Hội thi sáng tạo kỹ thuật tỉnh Đồng Nai</p>
+                <span class="award-badge"><i class="fas fa-medal"></i> Giải Ba</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Transfer Section -->
+    <section class="transfer" id="transfer">
+        <div class="section-header fade-in">
+            <h2>Công Trình Ứng Dụng Thực Tiễn</h2>
+            <p>Các công trình đã được chuyển giao và áp dụng vào sản xuất</p>
+        </div>
+
+        <div class="transfer-grid fade-in">
+            <div class="transfer-card">
+                <div class="icon"><i class="fas fa-cogs"></i></div>
+                <h3>Công nghệ sản xuất máy ly tâm tách dầu</h3>
+                <p>Chuyển giao thiết bị cho Công ty Trần Nguyên Phát, TP. Biên Hòa, Đồng Nai</p>
+                <div class="transfer-meta">
+                    <span><i class="fas fa-calendar"></i> 2016 – 2017</span>
+                    <span><i class="fas fa-tag"></i> Thiết bị</span>
+                </div>
+            </div>
+
+            <div class="transfer-card">
+                <div class="icon"><i class="fas fa-mortar-pestle"></i></div>
+                <h3>Quy trình sản xuất tinh bột nghệ nano</h3>
+                <p>Chuyển giao quy trình và thiết bị cho Công ty Bảo Tín Food, TP. Biên Hòa, Đồng Nai</p>
+                <div class="transfer-meta">
+                    <span><i class="fas fa-calendar"></i> 2017 – 2018</span>
+                    <span><i class="fas fa-tag"></i> Quy trình & Thiết bị</span>
+                </div>
+            </div>
+
+            <div class="transfer-card">
+                <div class="icon"><i class="fas fa-lips"></i></div>
+                <h3>Sản xuất son dưỡng môi từ bơ ca cao</h3>
+                <p>Chuyển giao quy trình sản xuất cho Công ty TNHH ca cao Trọng Đức, huyện Định Quán, Đồng Nai</p>
+                <div class="transfer-meta">
+                    <span><i class="fas fa-calendar"></i> 2018 – 2019</span>
+                    <span><i class="fas fa-tag"></i> Quy trình</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="max-width: 600px; margin: 50px auto 0; text-align: center;">
+            <div class="transfer-card" style="border: 2px solid var(--gold);">
+                <div class="icon" style="background: linear-gradient(135deg, #ffd700, #f0a500);"><i class="fas fa-lightbulb"></i></div>
+                <h3 style="color: var(--gold);">Thành tựu hoạt động KH&CN và sản xuất kinh doanh</h3>
+                <p><strong>Chuỗi sản phẩm trà và cà phê gừng</strong> – Đạt giải khuyến khích Tìm kiếm ý tưởng/dự án phụ nữ khởi nghiệp đổi mới sáng tạo tỉnh Đồng Nai lần thứ 5 năm 2023</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Projects -->
+    <section class="projects" id="projects">
+        <div class="section-header fade-in">
+            <h2>Nhiệm Vụ KHCN Đã Tham Gia</h2>
+            <p>Các đề tài nghiên cứu khoa học cấp trường và cấp tỉnh</p>
+        </div>
+
+        <div class="projects-grid fade-in">
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-years">2022 – 2024</span>
+                    <span class="project-role">Chủ nhiệm</span>
+                </div>
+                <h3>Đa dạng hóa các sản phẩm thực phẩm từ bưởi Da xanh</h3>
+                <span class="project-level"><i class="fas fa-building-columns"></i> Đề tài cấp tỉnh</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-years">2019 – 2020</span>
+                    <span class="project-role">Chủ nhiệm</span>
+                </div>
+                <h3>Nghiên cứu chế biến nước uống lên men từ thanh long</h3>
+                <span class="project-level"><i class="fas fa-university"></i> Đề tài cấp trường</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-years">2018 – 2019</span>
+                    <span class="project-role">Chủ nhiệm</span>
+                </div>
+                <h3>Mô hình máy ly tâm tách dầu</h3>
+                <span class="project-level"><i class="fas fa-university"></i> Đề tài cấp trường</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-years">2018 – 2019</span>
+                    <span class="project-role">Chủ nhiệm</span>
+                </div>
+                <h3>Mô hình máy xay nghệ</h3>
+                <span class="project-level"><i class="fas fa-university"></i> Đề tài cấp trường</span>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <span class="project-years">2015 – 2016</span>
+                    <span class="project-role">Thành viên</span>
+                </div>
+                <h3>Mô hình pilot sản xuất xúc xích</h3>
+                <span class="project-level"><i class="fas fa-university"></i> Đề tài cấp trường</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications Section -->
+    <section class="publications" id="publications">
+        <div class="section-header fade-in">
+            <h2>Công Bố Khoa Học</h2>
+            <p>Các bài báo khoa học đã công bố trên tạp chí trong nước và quốc tế</p>
+        </div>
+
+        <div class="pub-list fade-in">
+            <div class="pub-item">
+                <h3>Polychlorinated biphenyls and organochlorine pesticides in surface water and sediment from a tropical estuary area</h3>
+                <p class="pub-authors">Trinh Thi Tham, Anh Quoc Hoang, Loan Thi Thuy Huynh, et al.</p>
+                <p class="pub-journal">Regional Studies in Marine, 2025</p>
+                <a href="https://doi.org/10.1016/j.rsma.2025.104407" target="_blank" class="pub-link"><i class="fas fa-external-link-alt"></i> DOI: 10.1016/j.rsma.2025.104407</a>
+            </div>
+
+            <div class="pub-item">
+                <h3>Optimizing the absorption process by using isomalt sugar to replace sucrose in dried cashew apple production</h3>
+                <p class="pub-authors">Huynh Thi Thuy Loan, Lai Thi Hien, Ho Thi Ngọc Nhung, et al.</p>
+                <p class="pub-journal">Green Transformation in the Context of Global Change, 2025</p>
+            </div>
+
+            <div class="pub-item">
+                <h3>Ultrafiltration for homogenization of wheat germ oil: water system</h3>
+                <p class="pub-authors">Quoc Dat Lai, Thi Thuy Loan Huynh, et al.</p>
+                <p class="pub-journal">Food and Bioprocess Technology, 2022</p>
+            </div>
+
+            <div class="pub-item">
+                <h3>Particle size distribution and homogenisation efficiency in high‐pressure homogenisation</h3>
+                <p class="pub-authors">Quoc Dat Lai, Thi Thuy Loan Huynh, et al.</p>
+                <p class="pub-journal">International Journal of Food Science & Technology, 2022</p>
+            </div>
+
+            <div class="pub-item">
+                <h3>Effects of Acid Glutamic and Lighting on GABA Content in Germinated Brown Rice</h3>
+                <p class="pub-authors">Huynh Thi Thuy Loan, Ho Thi Ngoc Nhung</p>
+                <p class="pub-journal">Journal of Advanced Research, 2020</p>
+            </div>
+
+            <div class="pub-item">
+                <h3>Rheological Properties of Dark Chocolate Replaced Cocoa Butter with Coconut Oil</h3>
+                <p class="pub-authors">Huynh Thi Thuy Loan, Ho Thi Ngoc Nhung</p>
+                <p class="pub-journal">Journal of Advanced Research in Food Science and Nutrition, 2020</p>
+            </div>
+
+            <div class="pub-item">
+                <h3>Effects of germination time of soybean to the activity of soybean urease enzyme</h3>
+                <p class="pub-authors">Ho Thi Ngoc Nhung, Huynh Thi Thuy Loan, Tran Bich Lam</p>
+                <p class="pub-journal">Bioresearch Communications-(BRC), 2019</p>
+            </div>
+
+            <div class="pub-item">
+                <h3>Utilizing vacuum drying method to produce soursop (annona muricata) tea</h3>
+                <p class="pub-authors">Huỳnh Thị Thúy Loan</p>
+                <p class="pub-journal">Advanced and Applied Convergence Letters, 2016</p>
+            </div>
+        </div>
+
+        <div class="view-all-btn">
+            <a href="https://scholar.google.com.vn/citations?user=nw2sS0AAAAAJ&hl=vi" target="_blank" class="btn btn-primary">
+                <i class="fab fa-google"></i> Xem tất cả trên Google Scholar
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-header fade-in">
+            <h2>Liên Hệ Công Tác</h2>
+            <p>Kết nối để hợp tác nghiên cứu và trao đổi học thuật</p>
+        </div>
+
+        <div class="contact-container fade-in">
+            <div class="contact-info">
+                <h3>Thông Tin Liên Hệ</h3>
+                <p>Tôi luôn sẵn sàng trao đổi về các cơ hội hợp tác nghiên cứu, hướng dẫn sinh viên, hoặc thảo luận về các vấn đề khoa học trong lĩnh vực Công nghệ thực phẩm.</p>
+
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-phone"></i></div>
+                        <div class="text">
+                            <h4>Điện thoại</h4>
+                            <p>0933.425.432</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div class="text">
+                            <h4>Email</h4>
+                            <a href="mailto:huynhthithuyloan@dntu.edu.vn">huynhthithuyloan@dntu.edu.vn</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-university"></i></div>
+                        <div class="text">
+                            <h4>Đơn vị công tác</h4>
+                            <p>Khoa Công nghệ, Trường ĐH Công Nghệ Đồng Nai</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://scholar.google.com.vn/citations?user=nw2sS0AAAAAJ&hl=vi" target="_blank" class="social-link" title="Google Scholar">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="https://orcid.org/0009-0002-4266-668X" target="_blank" class="social-link" title="ORCID">
+                        <i class="fab fa-orcid"></i>
+                    </a>
+                    <a href="mailto:huynhthithuyloan@dntu.edu.vn" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Họ và tên</label>
+                        <input type="text" id="name" placeholder="Nhập họ tên của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Nhập địa chỉ email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Chủ đề</label>
+                        <input type="text" id="subject" placeholder="Hợp tác nghiên cứu, Tư vấn...">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Nội dung</label>
+                        <textarea id="message" placeholder="Nhập nội dung tin nhắn..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Gửi tin nhắn
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 <span class="highlight">ThS. Huỳnh Thị Thúy Loan</span> - Giảng viên Khoa Công nghệ</p>
+        <p style="margin-top: 10px; font-size: 0.9rem;">Trường Đại học Công Nghệ Đồng Nai</p>
+        <p style="margin-top: 15px; font-size: 0.85rem; opacity: 0.7;">
+            "Gắn kết tri thức – xây dựng tương lai phát triển bền vững và phục vụ cộng đồng"
+        </p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+
+        // Fade in animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Cảm ơn bạn đã liên hệ! Tôi sẽ phản hồi sớm nhất có thể.');
+            this.reset();
+        });
+
+        // Counter animation
+        function animateValue(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.textContent = Math.floor(progress * (end - start) + start) + '+';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Animate stats when visible
+        const statsSection = document.querySelector('.hero-stats');
+        let statsAnimated = false;
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsAnimated) {
+                    const statNumbers = document.querySelectorAll('.stat-number');
+                    statNumbers[0].textContent = '14+';
+                    statNumbers[1].textContent = '9';
+                    statNumbers[2].textContent = '20+';
+                    statsAnimated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
